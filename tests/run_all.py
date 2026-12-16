@@ -22,14 +22,19 @@ def main():
             print(p.stdout.strip())
         if p.stderr.strip():
             print("STDERR:", p.stderr.strip()[:800])
-        results.append((rel, p.returncode))
+        skips = [l for l in (p.stdout or "").splitlines() if l.strip().startswith("SKIP")]
+        results.append((rel, p.returncode, len(skips)))
     print("\n=== الملخص")
     failed = 0
-    for rel, code in results:
-        print(("PASS" if code == 0 else "FAIL"), rel)
+    skipped = 0
+    for rel, code, nskip in results:
+        tag = "PASS" if code == 0 and nskip == 0 else ("PARTIAL" if code == 0 else "FAIL")
+        print(tag, rel, (f"— فيه {nskip} جزء SKIP (غير مُتحقق)" if nskip else ""))
         if code != 0:
             failed += 1
-    print(f"\n{len(results) - failed}/{len(results)} نجحوا")
+        if nskip:
+            skipped += 1
+    print(f"\n{len(results) - failed}/{len(results)} نجحوا، ومنهم {skipped} فيهم أجزاء غير مُتحققة (SKIP)")
     return 0 if failed == 0 else 1
 
 
