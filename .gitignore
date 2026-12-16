@@ -1,0 +1,34 @@
+# بايثون
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# مخرجات مولدة (تتولد من project.json، مش تتخزن)
+out/
+build/
+dist/
+*.log
+
+# ملفات المكتب والبرامج
+*.bak
+*.tmp
+~$*
+.DS_Store
+Thumbs.db
+
+# أسرار وبيانات حساسة — ممنوعة في المستودع
+.env
+*.key
+*.pem
+*token*
+*secret*
+credentials*
+secrets*
+*.sqlite
+*.db
+
+# بيانات عملاء حقيقيين (ممنوعة تمامًا)
+clients/
+private/

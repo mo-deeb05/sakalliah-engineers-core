@@ -1,0 +1,25 @@
+{
+  "schema_version": "0.1.0",
+  "project_id": "NEW-PROJECT",
+  "project_name": "",
+  "status": "draft",
+  "units": {"length": "m", "force": "kN", "stress": "MPa", "drawing_units": "m"},
+  "codes": {
+    "concrete": {"name": "ECP 203", "edition": null, "status": "unavailable", "source": null},
+    "loads": {"name": "ECP 201", "edition": null, "status": "unavailable", "source": null}
+  },
+  "site": {
+    "plot": {"length_m": null, "width_m": null, "status": "unavailable", "source": null},
+    "setbacks": {"front_m": null, "back_m": null, "right_m": null, "left_m": null, "status": "unavailable", "source": null},
+    "streets": {"count": null, "status": "unavailable", "source": null}
+  },
+  "building": {
+    "type": null,
+    "floors": {"ground": null, "repeated": null, "status": "unavailable", "source": null},
+    "structural_system": null,
+    "floor_system": null
+  },
+  "client_requirements": {"status": "pending", "items": []},
+  "assumptions": [],
+  "revisions": [{"version": "0.1.0", "date": null, "note": "إنشاء", "approved_by": null}]
+}
