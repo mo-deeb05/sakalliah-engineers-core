@@ -2,11 +2,12 @@
 
 كل سطر: الاختبار، التاريخ، الأمر، النتيجة، ومن نفّذه. آخر تحديث: 16 ديسمبر 2026.
 
-## التشغيل الأساسي — commit d6e0968
+## التشغيل الأساسي — main (d925ae2 + تصحيح سطر الملخص)
 
 الأمر: `python3 tests/run_all.py`
-- في بيئة فيها `ezdxf` و`shapely`: **6/6 PASS، و0 أجزاء SKIP، exit 0**.
-- في بيئة ناقصة المكتبتين: **4 PASS و2 PARTIAL** (أجزاء DXF ومقارنة shapely لا تعمل)، والمشغّل بيعرضها PARTIAL صراحةً بدل ما يدمجها في «نجح».
+- في بيئة فيها `ezdxf` و`shapely`: **6 PASS + 0 PARTIAL + 0 FAIL، exit 0**.
+- في بيئة ناقصة المكتبتين: **3 PASS + 3 PARTIAL + 0 FAIL**، والمشغّل بيعرضها PARTIAL صراحةً بدل ما يدمجها في «نجح». الـPARTIAL التلاتة: الارتدادات (shapely)، قالب DXF (ezdxf)، والتكامل (جزء DXF جواه).
+- الرقمين دول متحققين بتشغيلين: بيئة كاملة، وبيئة اتحجب فيها استيراد `ezdxf` و`shapely` عن قصد. سطر الملخص بقى بصيغة «PASS + PARTIAL + FAIL» بدل «نجحوا».
 
 | الاختبار | النتيجة | التفاصيل |
 |---|---|---|
@@ -15,11 +16,11 @@
 | `tests/architectural/test_setbacks.py` | PASS (PARTIAL لو shapely ناقصة) | 20×12 مع ارتدادات 3/2/2/2 → 120 م²، ومقارنة shapely، وارتداد بيقفل الأرض بيرفع خطأ |
 | `tests/file_validation/test_dxf_template.py` | PASS (PARTIAL لو ezdxf ناقصة) | DXF من بيانات المشروع: 21 عنصرًا، وحدات متر، audit صفر أخطاء |
 | `tests/file_validation/test_boq_formulas.py` | PASS | الخلايا معادلات حقيقية (=B2*C2*D2*E2) والإجمالي =SUM |
-| `tests/integration/test_end_to_end.py` | PASS | نفس البيانات أنتجت إطار DXF 20×12 وكمية بلاطة 48 م³ بدون تعارض |
+| `tests/integration/test_end_to_end.py` | PASS (PARTIAL لو ezdxf ناقصة) | نفس البيانات أنتجت إطار DXF 20×12 وكمية بلاطة 48 م³ بدون تعارض |
 
 ## التحقق من الريموت
 
-- clone نضيف من `https://github.com/mo-deeb05/sakalliah-engineers-core` في مجلد منفصل، والاختبارات جواه 6/6 وexit 0.
+- clone نضيف من `https://github.com/mo-deeb05/sakalliah-engineers-core` في مجلد منفصل، والاختبارات جواه 6 PASS وexit 0 (commit d925ae2).
 - 24 ملف على الريموت (GitHub tree API).
 
 ## اختبارات فاشلة أو غير متحققة (مسجلة، مش محذوفة)

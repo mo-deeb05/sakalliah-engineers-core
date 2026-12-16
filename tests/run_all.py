@@ -26,15 +26,18 @@ def main():
         results.append((rel, p.returncode, len(skips)))
     print("\n=== الملخص")
     failed = 0
-    skipped = 0
+    partial = 0
+    passed = 0
     for rel, code, nskip in results:
         tag = "PASS" if code == 0 and nskip == 0 else ("PARTIAL" if code == 0 else "FAIL")
         print(tag, rel, (f"— فيه {nskip} جزء SKIP (غير مُتحقق)" if nskip else ""))
         if code != 0:
             failed += 1
-        if nskip:
-            skipped += 1
-    print(f"\n{len(results) - failed}/{len(results)} نجحوا، ومنهم {skipped} فيهم أجزاء غير مُتحققة (SKIP)")
+        elif nskip:
+            partial += 1
+        else:
+            passed += 1
+    print(f"\n{passed} PASS + {partial} PARTIAL + {failed} FAIL (إجمالي {len(results)} اختبار)")
     return 0 if failed == 0 else 1
 
 
