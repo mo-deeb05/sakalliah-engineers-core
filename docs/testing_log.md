@@ -2,7 +2,7 @@
 
 كل سطر: الاختبار، التاريخ، الأمر، النتيجة، ومن نفّذه. آخر تحديث: 16 ديسمبر 2026.
 
-## التشغيل الأساسي — main (d925ae2 + تصحيح سطر الملخص)
+## التشغيل الأساسي — commit 7bd5904
 
 الأمر: `python3 tests/run_all.py`
 - في بيئة فيها `ezdxf` و`shapely`: **6 PASS + 0 PARTIAL + 0 FAIL، exit 0**.
@@ -18,9 +18,29 @@
 | `tests/file_validation/test_boq_formulas.py` | PASS | الخلايا معادلات حقيقية (=B2*C2*D2*E2) والإجمالي =SUM |
 | `tests/integration/test_end_to_end.py` | PASS (PARTIAL لو ezdxf ناقصة) | نفس البيانات أنتجت إطار DXF 20×12 وكمية بلاطة 48 م³ بدون تعارض |
 
+## فحص المخطط — Patch T-02 (commit اللي جواه التعديل ده)
+
+الأمر: `python3 core/project_schema/validate.py <file>`
+- `projects/calibration_project/project.json` (نسخة البيانات 0.2.0): **PASS**، exit 0.
+- `templates/project/project.template.json`: **PASS**، exit 0.
+- `project.json` (قالب الجذر): **PASS**، exit 0.
+
+### فحص سلبي موثق (المفروض يفشل، وفشل فعلًا)
+
+كل حالة نسخة من ملف المعايرة اتعدلت فيها قيمة واحدة، والأمر واحد: `python3 core/project_schema/validate.py /tmp/neg/N-0X.json`
+
+| # | الحالة | النتيجة المتوقعة | النتيجة الفعلية |
+|---|---|---|---|
+| N-01 | `building.structural_system` بحالة `verified` و`source: null` | FAIL | FAIL — «status=verified بدون source — ممنوع»، exit 1 |
+| N-02 | `building.floor_system` بحالة `assumed` و`value: null` | FAIL | FAIL — «status=assumed بدون value — ممنوع»، exit 1 |
+| N-03 | `building.floor_system` بحالة `approved` (حالة غير مسموحة) | FAIL | FAIL — «status غير مسموح (approved)»، exit 1 |
+| N-04 | `site.plot.source` نص مسافات `"   "` | FAIL | FAIL — «source فاضي بمسافات — ممنوع»، exit 1 |
+
+مفيش أي حالة من الأربعة عدّت. الملفات الأصلية اللي اتولدت منها الحالات في `/tmp/neg/` (مش جزء من المستودع، وأي حد يعيدها بتعديل القيمة المذكورة).
+
 ## التحقق من الريموت
 
-- clone نضيف من `https://github.com/mo-deeb05/sakalliah-engineers-core` في مجلد منفصل، والاختبارات جواه 6 PASS وexit 0 (commit d925ae2).
+- clone نضيف من `https://github.com/mo-deeb05/sakalliah-engineers-core` في مجلد منفصل، والاختبارات جواه 6 PASS وexit 0 (commit d925ae2، واتكرر على 7bd5904).
 - 24 ملف على الريموت (GitHub tree API).
 
 ## اختبارات فاشلة أو غير متحققة (مسجلة، مش محذوفة)

@@ -36,12 +36,13 @@
     },
     "site": {
       "type": "object",
-      "required": ["plot", "setbacks", "streets"],
+      "required": ["plot", "setbacks", "streets", "coordinate_system"],
       "additionalProperties": false,
       "properties": {
         "plot": {"$ref": "#/$defs/measured"},
         "setbacks": {"$ref": "#/$defs/measured"},
-        "streets": {"$ref": "#/$defs/measured"}
+        "streets": {"$ref": "#/$defs/measured"},
+        "coordinate_system": {"$ref": "#/$defs/coordinate_system"}
       }
     },
     "building": {
@@ -51,8 +52,8 @@
       "properties": {
         "type": {"type": ["string", "null"]},
         "floors": {"$ref": "#/$defs/measured"},
-        "structural_system": {"type": ["string", "null"]},
-        "floor_system": {"type": ["string", "null"]}
+        "structural_system": {"$ref": "#/$defs/system_choice"},
+        "floor_system": {"$ref": "#/$defs/system_choice"}
       }
     },
     "client_requirements": {
@@ -71,6 +72,52 @@
       "type": "object",
       "required": ["status", "source"],
       "properties": {
+        "status": {"enum": ["verified", "assumed", "unavailable"]},
+        "source": {"type": ["string", "null"]}
+      }
+    },
+    "system_choice": {
+      "type": "object",
+      "required": ["value", "status", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "value": {"type": ["string", "null"]},
+        "status": {"enum": ["verified", "assumed", "unavailable"]},
+        "source": {"type": ["string", "null"]}
+      }
+    },
+    "coordinate_system": {
+      "type": "object",
+      "required": ["origin", "x_axis", "y_axis", "z_axis", "units", "street_edge", "status", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "origin": {
+          "type": ["array", "null"],
+          "items": {"type": "number"},
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "x_axis": {
+          "type": "object",
+          "required": ["direction", "length_m"],
+          "additionalProperties": false,
+          "properties": {
+            "direction": {"type": ["string", "null"]},
+            "length_m": {"type": ["number", "null"]}
+          }
+        },
+        "y_axis": {
+          "type": "object",
+          "required": ["direction", "length_m"],
+          "additionalProperties": false,
+          "properties": {
+            "direction": {"type": ["string", "null"]},
+            "length_m": {"type": ["number", "null"]}
+          }
+        },
+        "z_axis": {"type": ["string", "null"]},
+        "units": {"enum": ["m", "mm", null]},
+        "street_edge": {"type": ["string", "null"]},
         "status": {"enum": ["verified", "assumed", "unavailable"]},
         "source": {"type": ["string", "null"]}
       }

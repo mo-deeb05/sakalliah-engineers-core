@@ -1,44 +1,183 @@
 {
-  "schema_version": "0.1.0",
+  "schema_version": "0.2.0",
   "project_id": "CAL-001",
   "project_name": "مشروع المعايرة — بيانات مبدئية غير معتمدة",
   "status": "draft",
-  "units": {"length": "m", "force": "kN", "stress": "MPa", "drawing_units": "m"},
+  "units": {
+    "length": "m",
+    "force": "kN",
+    "stress": "MPa",
+    "drawing_units": "m"
+  },
   "codes": {
-    "concrete": {"name": "ECP 203", "edition": null, "status": "unavailable", "source": "مفيش نص رسمي مع الفريق لحد الآن"},
-    "loads": {"name": "ECP 201", "edition": null, "status": "unavailable", "source": "مفيش نص رسمي مع الفريق لحد الآن"}
+    "concrete": {
+      "name": "ECP 203",
+      "edition": null,
+      "status": "unavailable",
+      "source": "مفيش نص رسمي مع الفريق لحد الآن"
+    },
+    "loads": {
+      "name": "ECP 201",
+      "edition": null,
+      "status": "unavailable",
+      "source": "مفيش نص رسمي مع الفريق لحد الآن"
+    }
   },
   "site": {
-    "plot": {"length_m": 20.0, "width_m": 12.0, "status": "verified", "source": "برومبت المرحلة الثانية — رسالة المدير، 16 ديسمبر 2026"},
-    "setbacks": {"front_m": null, "back_m": null, "right_m": null, "left_m": null, "status": "unavailable", "source": "محتاج الاشتراطات البنائية للموقع"},
-    "streets": {"count": 1, "status": "verified", "source": "برومبت المرحلة الثانية — واجهة واحدة على شارع، والباقي جيران"}
+    "plot": {
+      "length_m": 20.0,
+      "width_m": 12.0,
+      "status": "assumed",
+      "source": "برومبت المرحلة الثانية لمشروع معايرة افتراضي، ليست قياسًا على الطبيعة"
+    },
+    "setbacks": {
+      "front_m": null,
+      "back_m": null,
+      "right_m": null,
+      "left_m": null,
+      "status": "unavailable",
+      "source": "محتاج الاشتراطات البنائية للموقع"
+    },
+    "streets": {
+      "count": 1,
+      "status": "assumed",
+      "source": "برومبت المرحلة الثانية لمشروع معايرة افتراضي — واجهة واحدة على شارع والباقي جيران، مش تحقق ميداني"
+    },
+    "coordinate_system": {
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "x_axis": {
+        "direction": "طول القطعة 20 م",
+        "length_m": 20.0
+      },
+      "y_axis": {
+        "direction": "عرض القطعة 12 م",
+        "length_m": 12.0
+      },
+      "z_axis": "لأعلى",
+      "units": "m",
+      "street_edge": null,
+      "status": "assumed",
+      "source": "اتفاق فريق: أصل محلي عند ركن القطعة، وجهة الشارع غير محددة فمفيش جهة بتتسمى أمامية"
+    }
   },
   "building": {
     "type": "مبنى سكني",
-    "floors": {"ground": 1, "repeated": 3, "status": "verified", "source": "برومبت المرحلة الثانية — أرضي + 3 أدوار متكررة"},
-    "structural_system": "هيكل خرساني — كمرات وبلاطات مصمتة (مقترح للاختبار)",
-    "floor_system": "بلاطات مصمتة"
+    "floors": {
+      "ground": 1,
+      "repeated": 3,
+      "status": "assumed",
+      "source": "برومبت المرحلة الثانية لمشروع معايرة افتراضي — أرضي + 3 أدوار متكررة، مش تحقق ميداني"
+    },
+    "structural_system": {
+      "value": "هيكل خرساني بكمرات",
+      "status": "assumed",
+      "source": "مقترح فريق للاختبار، لم يعتمده المدير"
+    },
+    "floor_system": {
+      "value": "بلاطات مصمتة",
+      "status": "assumed",
+      "source": "مقترح فريق للاختبار، لم يعتمده المدير"
+    }
   },
   "client_requirements": {
     "status": "pending",
     "items": [
-      {"id": "CR-01", "text": "عدد الوحدات السكنية لكل دور", "class": "mandatory", "source": null},
-      {"id": "CR-02", "text": "عدد الغرف والحمامات والمطابخ لكل وحدة", "class": "mandatory", "source": null},
-      {"id": "CR-03", "text": "متطلبات السلم والمصعد", "class": "mandatory", "source": null},
-      {"id": "CR-04", "text": "المداخل والحركة والخصوصية", "class": "mandatory", "source": null},
-      {"id": "CR-05", "text": "الميزانية والأولويات", "class": "mandatory", "source": null},
-      {"id": "CR-06", "text": "الاشتراطات البنائية والارتفاعات والارتدادات", "class": "mandatory", "source": null},
-      {"id": "CR-07", "text": "متطلبات الإضاءة والتهوية", "class": "preference", "source": null},
-      {"id": "CR-08", "text": "مستوى التشطيب المطلوب", "class": "preference", "source": null}
+      {
+        "id": "CR-01",
+        "text": "عدد الوحدات السكنية لكل دور",
+        "class": "mandatory",
+        "source": null
+      },
+      {
+        "id": "CR-02",
+        "text": "عدد الغرف والحمامات والمطابخ لكل وحدة",
+        "class": "mandatory",
+        "source": null
+      },
+      {
+        "id": "CR-03",
+        "text": "متطلبات السلم والمصعد",
+        "class": "mandatory",
+        "source": null
+      },
+      {
+        "id": "CR-04",
+        "text": "المداخل والحركة والخصوصية",
+        "class": "mandatory",
+        "source": null
+      },
+      {
+        "id": "CR-05",
+        "text": "الميزانية والأولويات",
+        "class": "mandatory",
+        "source": null
+      },
+      {
+        "id": "CR-06",
+        "text": "الاشتراطات البنائية والارتفاعات والارتدادات",
+        "class": "mandatory",
+        "source": null
+      },
+      {
+        "id": "CR-07",
+        "text": "متطلبات الإضاءة والتهوية",
+        "class": "preference",
+        "source": null
+      },
+      {
+        "id": "CR-08",
+        "text": "مستوى التشطيب المطلوب",
+        "class": "preference",
+        "source": null
+      }
     ]
   },
   "assumptions": [
-    {"id": "A-01", "text": "أبعاد الأرض 20 × 12 م مقاسة على الطبيعة ولم تُراجع بعد", "status": "open_question", "source": "برومبت المرحلة الثانية", "owner": "بلية"},
-    {"id": "A-02", "text": "الارتدادات غير محددة، ومفيش أي قيمة مقدّرة في الملف", "status": "open_question", "source": "معلومات ناقصة", "owner": "بلية"},
-    {"id": "A-03", "text": "المنسوب والتربة والقدرة الإجمالية غير معروفة", "status": "open_question", "source": "معلومات ناقصة", "owner": "سفروت"},
-    {"id": "A-04", "text": "الأحمال الافتراضية للاختبار تُحدد في مسألة الاختبار، مش في بيانات المشروع", "status": "provisional", "source": "قاعدة الفريق: مفيش رقم هندسي بدون مصدر", "owner": "سكلي"}
+    {
+      "id": "A-01",
+      "text": "أبعاد الأرض 20×12 م واردة في برومبت المرحلة الثانية لمشروع معايرة افتراضي؛ ليست قياسًا على الطبيعة ولا مسحًا لموقع حقيقي",
+      "status": "provisional",
+      "source": "برومبت المرحلة الثانية لمشروع معايرة افتراضي",
+      "owner": "بلية"
+    },
+    {
+      "id": "A-02",
+      "text": "الارتدادات غير محددة، ومفيش أي قيمة مقدّرة في الملف",
+      "status": "open_question",
+      "source": "معلومات ناقصة",
+      "owner": "بلية"
+    },
+    {
+      "id": "A-03",
+      "text": "المنسوب والتربة والقدرة الإجمالية غير معروفة",
+      "status": "open_question",
+      "source": "معلومات ناقصة",
+      "owner": "سفروت"
+    },
+    {
+      "id": "A-04",
+      "text": "الأحمال الافتراضية للاختبار تُحدد في مسألة الاختبار، مش في بيانات المشروع",
+      "status": "provisional",
+      "source": "قاعدة الفريق: مفيش رقم هندسي بدون مصدر",
+      "owner": "سكلي"
+    }
   ],
   "revisions": [
-    {"version": "0.1.0", "date": "2026-12-16", "note": "بيانات المشروع الافتراضي من برومبت المرحلة الثانية، من غير أي قيمة هندسية مقدّرة", "approved_by": null}
+    {
+      "version": "0.1.0",
+      "date": "2026-12-16",
+      "note": "بيانات المشروع الافتراضي من برومبت المرحلة الثانية، من غير أي قيمة هندسية مقدّرة",
+      "approved_by": null
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-16",
+      "note": "Patch T-02: النظام الإنشائي ونظام البلاطات كائنات {value,status,source} بقيمة مقترحة للاختبار، A-01 بصياغة برومبت افتراضي، coordinate_system باتفاق محلي، ومعرفات D-010",
+      "approved_by": null
+    }
   ]
 }
